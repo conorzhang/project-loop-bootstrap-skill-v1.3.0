@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "task_id",
+    "reviewer",
+    "decision",
+    "major_issues",
+    "minor_issues",
+    "unsupported_claims",
+    "missing_coverage",
+    "required_fixes",
+    "evidence",
+    "reviewed_files",
+    "created_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewer": {
+      "enum": [
+        "runtime_reviewer",
+        "evidence_reviewer",
+        "final_reviewer"
+      ]
+    },
+    "decision": {
+      "enum": [
+        "pass",
+        "repair",
+        "blocked"
+      ]
+    },
+    "major_issues": {
+      "type": "array"
+    },
+    "minor_issues": {
+      "type": "array"
+    },
+    "unsupported_claims": {
+      "type": "array"
+    },
+    "missing_coverage": {
+      "type": "array"
+    },
+    "required_fixes": {
+      "type": "array"
+    },
+    "evidence": {
+      "type": "array"
+    },
+    "reviewed_files": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "created_at": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

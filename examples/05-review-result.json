@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "task_id": "S01-D01",
+  "reviewer": "runtime_reviewer",
+  "decision": "pass",
+  "major_issues": [],
+  "minor_issues": [],
+  "unsupported_claims": [],
+  "missing_coverage": [],
+  "required_fixes": [],
+  "evidence": [
+    "All acceptance criteria and validation records checked."
+  ],
+  "reviewed_files": [
+    "01-stage/final.md",
+    "00-control/validations/S01-D01.json"
+  ],
+  "created_at": "2026-06-23T00:00:00+00:00"
+}

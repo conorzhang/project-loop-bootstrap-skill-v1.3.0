@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "project_id",
+    "tasks"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "task_id",
+          "stage_id",
+          "task_type",
+          "title",
+          "priority",
+          "depends_on",
+          "status",
+          "attempts",
+          "max_attempts",
+          "input_files",
+          "output_files",
+          "acceptance_criteria",
+          "verification_commands",
+          "review_required",
+          "evidence_required",
+          "allowed_write_paths"
+        ],
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "ready",
+              "in_progress",
+              "verification_failed",
+              "review_failed",
+              "blocked",
+              "completed",
+              "skipped"
+            ]
+          },
+          "depends_on": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "review_agent": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "review_output_file": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "validation_output_file": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "required": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": false
+}

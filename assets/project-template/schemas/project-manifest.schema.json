@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "project_id",
+    "project_name",
+    "project_type",
+    "template_version",
+    "project_root",
+    "goal_file",
+    "task_brief_file",
+    "state_file",
+    "queue_file",
+    "coverage_file",
+    "output_directory",
+    "loop_driver",
+    "status"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "project_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "project_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "template_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "project_root": {
+      "type": "string",
+      "minLength": 1
+    },
+    "loop_driver": {
+      "type": "string",
+      "const": "goal"
+    },
+    "status": {
+      "enum": [
+        "initializing",
+        "ready",
+        "active",
+        "blocked",
+        "budget_exhausted",
+        "final_audit",
+        "completed"
+      ]
+    },
+    "hook_config_file": {
+      "type": "string"
+    },
+    "reviewer_directory": {
+      "type": "string"
+    },
+    "watchdog_config_file": {
+      "type": "string"
+    },
+    "goal_command_file": {
+      "type": "string"
+    },
+    "goal_resume_command_file": {
+      "type": "string"
+    },
+    "final_gate_command": {
+      "type": "string"
+    },
+    "final_output_files": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "runtime_schema_version": {
+      "type": "integer",
+      "const": 2
+    }
+  },
+  "additionalProperties": true
+}
